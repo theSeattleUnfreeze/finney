@@ -1,0 +1,8 @@
+.identity
+.env
+*.wallet
+*.sqlite
+build/
+eval/results/*.tmp
+eval/results/counsel-candidate.json
+bridge/config.local.json

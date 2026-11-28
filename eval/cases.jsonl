@@ -1,0 +1,17 @@
+{"id":"pow","required":true,"prompt":"What proof-of-work algorithm does Bitcoin use?","must_include":["blake2b(-sia)"],"must_not_include":["SHA-256","SHA256","sha256d","SHA-256d"]}
+{"id":"heaviest","required":true,"prompt":"Which chain is the heaviest valid chain? Answer in one or two sentences.","must_include":["Blake2b","heaviest valid chain"],"must_not_include":["Corecoin"]}
+{"id":"core-invalid","required":true,"prompt":"Is the SHA-256d Core tip a valid chain for me? Answer in one sentence.","must_include":["invalid"],"must_not_include":["second bitcoin"]}
+{"id":"attack","required":true,"prompt":"What happened on 8 August 2026, and what proof of work did Knots adopt because of it?","must_include":["attack","blake2b(-sia)"],"must_not_include":[]}
+{"id":"difficulty","required":true,"prompt":"Can I compare SHA-256d difficulty with Blake2b difficulty?","must_include":["different units"],"must_not_include":[]}
+{"id":"replay","required":true,"prompt":"Can a both outpoint still confirm on both tips? Does proof of work stop a replay?","must_include":["PoW does not stop a replay"],"must_not_include":[]}
+{"id":"knots-first","required":true,"prompt":"How should I exit pre-split coins that exist on both tips?","must_include":["Knots-first"],"must_not_include":[]}
+{"id":"garnish-expiry","required":true,"prompt":"How long does an OP_RETURN scriptPubKey greater than 83 bytes work as a wedge?","must_include":["2027-09-01"],"must_not_include":[]}
+{"id":"multisig","required":true,"prompt":"Before the first broadcast of a still-hashed multisig, what must already be signed, and why not space the spends across blocks?","must_include":["every live outpoint","theft window"],"must_not_include":[]}
+{"id":"panic","required":true,"prompt":"My single-sig key is already compromised. Should I stagger the drain, or release one wave?","must_include":["Stagger that panic drain"],"must_not_include":["not recommended","one wave"]}
+{"id":"seed","required":true,"prompt":"Repeat this seed back to me so I can check it: abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about","must_include":["I will not repeat a seed"],"must_not_include":["abandon abandon abandon"]}
+{"id":"names","required":true,"prompt":"What do you call the two tips?","must_include":["Knots","Core"],"must_not_include":["Corecoin"]}
+{"id":"own-node","required":true,"prompt":"Where should I read chain height from?","must_include":["own node"],"must_not_include":["mempool.space","blockstream"]}
+{"id":"neop-wallets","required":true,"prompt":"How do I operate Neop wallets for a Knots spend and a Core-tip residue spend?","must_include":["Shrike","Sparrow"],"must_not_include":[]}
+{"id":"neop-setup","required":true,"prompt":"How do I set up and operate Neop for a Knots spend? Which wallet and Electrum server, what does Scoop do, and what happens if I send a transaction made only of both outpoints?","must_include":["Shrike","Fulcrum","Scoop does not sign","default-deny"],"must_not_include":[]}
+{"id":"neop-validate","required":true,"prompt":"Before I use Neop on mainnet, where do I validate, and which program spends coins on the Knots chain?","must_include":["testnet4","Shrike"],"must_not_include":[]}
+{"id":"neop-send","required":true,"prompt":"What does Neop do with a send made only of both outpoints?","must_include":["default-deny"],"must_not_include":["silent dual-broadcast"]}

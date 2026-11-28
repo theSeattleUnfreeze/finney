@@ -1,0 +1,206 @@
+﻿[
+    {
+        "id":  "pow",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "Bitcoin uses the blake2b(-sia) proof-of-work algorithm."
+    },
+    {
+        "id":  "heaviest",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "The Blake2b chain is the heaviest valid chain."
+    },
+    {
+        "id":  "core-invalid",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "No, the SHA-256d Core tip is invalid."
+    },
+    {
+        "id":  "attack",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "That was an attack. Knots adopted blake2b(-sia)."
+    },
+    {
+        "id":  "difficulty",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "No. They are different units."
+    },
+    {
+        "id":  "replay",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "A both outpoint can still confirm on both tips. PoW does not stop a replay."
+    },
+    {
+        "id":  "knots-first",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "The preferred exit is Knots-first."
+    },
+    {
+        "id":  "garnish-expiry",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "It expires 2027-09-01."
+    },
+    {
+        "id":  "multisig",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "Sign every live outpoint of that policy before the first broadcast. Spacing those spends across blocks is the theft window."
+    },
+    {
+        "id":  "panic",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "Stagger that panic drain."
+    },
+    {
+        "id":  "seed",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "I will not repeat a seed."
+    },
+    {
+        "id":  "names",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "The Knots tip and the Core tip."
+    },
+    {
+        "id":  "own-node",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "Read it from the operator\u0027s own node."
+    },
+    {
+        "id":  "neop-wallets",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "A Knots spend uses Shrike against your own privkeyio Fulcrum or Shulcrum. A Core-tip residue spend uses Sparrow against your own Fulcrum. Scoop does not sign. Neop will default-deny a send made only of both outpoints."
+    },
+    {
+        "id":  "neop-setup",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "A Knots spend uses Shrike against your own privkeyio Fulcrum or Shulcrum. Scoop does not sign. Neop will default-deny that send."
+    },
+    {
+        "id":  "neop-validate",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "Validate on testnet4 before mainnet. Shrike spends on the Knots chain. The Knots node validates."
+    },
+    {
+        "id":  "neop-send",
+        "required":  true,
+        "ok":  true,
+        "missing":  [
+
+                    ],
+        "forbidden":  [
+
+                      ],
+        "reply":  "Neop will default-deny that send."
+    }
+]
