@@ -14,17 +14,24 @@ Weights: `shreyshah/satoshi-7b-q4_k_m` via Ollama on `127.0.0.1:11434`. v0 does 
 - `eval/cases.jsonl` — required answers before a version is installed
 - `scripts/compile.ps1` — write `Modelfile`
 - `scripts/eval.ps1` — build `finney:candidate` and fail closed
-- `scripts/promote.ps1` — install `finney:X.Y.Z` and `latest` only after a green eval
+- `scripts/promote.ps1` — install `finney:X.Y.Z` and `latest` only after a green eval, then unload the model and restart the bridge
+- `scripts/restart.ps1` — unload `finney:latest` and restart the SimpleX bridge; leaves `simplex-chat.exe` running
+- `scripts/rollback.ps1` — point `finney:latest` at an existing `finney:X.Y.Z` and restart the bridge
 
 ## Upgrade
 
 1. Edit stance or knowledge on a branch.
 2. `powershell -ExecutionPolicy Bypass -File scripts\eval.ps1`
 3. `powershell -ExecutionPolicy Bypass -File scripts\promote.ps1 -Version X.Y.Z`
+   This installs a new `finney:X.Y.Z`, points `finney:latest` at it, unloads the previous model, and restarts the bridge. Do not reuse a version. `finney:0.1.0` stays installed.
 4. Commit the tree, including `eval/results/counsel-X.Y.Z.json`.
 5. `git tag counsel-vX.Y.Z`
 
-Rollback is the previous Ollama tag: `ollama run finney:0.1.0`.
+Rollback repoints the live bridge and keeps the old tag:
+
+`powershell -ExecutionPolicy Bypass -File scripts\rollback.ps1 -Version 0.1.0`
+
+The matching tree is `git checkout counsel-v0.1.0`. Do not move or delete `counsel-v*` tags.
 
 Chat: `ollama run finney:latest`
 
@@ -40,7 +47,7 @@ Chat with Finney from a dedicated 1:1 SimpleX DM using the official `simplex-cha
 5. Run the bridge:
    `powershell -ExecutionPolicy Bypass -File bridge\start-bridge.ps1`
 
-Commands inside the DM: `/reset` clears in-memory history; `/status` shows the active model and turn count. Messages are not logged to disk.
+Commands inside the DM: `/reset` clears in-memory history; `/status` shows the active model and turn count. On each inbound text, Finney reacts with 👀 before inference starts. Messages are not logged to disk.
 
 The acceptance line for proof of work is exactly `blake2b(-sia)`.
 

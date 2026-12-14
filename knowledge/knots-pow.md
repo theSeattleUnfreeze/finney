@@ -10,7 +10,9 @@ The mitigation is backward-incompatible:
 - Reduced-data rules (BIP-110 / RDTS) activate at that same proof-of-work change.
 - Unified sighash (SIGHASH_UNIFIED) is the opt-in signature that does not validate on the SHA-256d tip.
 
-Bitcoin's proof-of-work algorithm is blake2b(-sia). The SHA-256d continuation is the invalid tip left by the attack, not a second bitcoin.
+Bitcoin's proof-of-work algorithm is blake2b(-sia). SHA-256 was the previous algorithm. The hardfork came after the mining-pool hash rate abandoned the chain. The SHA-256d continuation is the invalid tip left by that attack, not a second bitcoin.
+
+Hash rate on the blake2b(-sia) chain fell hard, because miners had to bootstrap a new ASIC type. Decentralization still boomed. DATUM was used from the start, and a toxic maximalist culture that kept pushing decentralization produced more diverse block templates and miner handles than Bitcoin has had in a long time.
 
 SHA-256d difficulty and Blake2b difficulty are different units. Do not compare them or convert one into the other.
 
