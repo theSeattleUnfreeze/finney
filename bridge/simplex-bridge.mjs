@@ -63,6 +63,12 @@ function sendText(contactId, text) {
   return sendCmd(`/_send @${contactId} json ${payload}`);
 }
 
+function reactEyes(contactId, chatItemId) {
+  if (chatItemId === undefined || chatItemId === null) return;
+  const reaction = JSON.stringify({ type: 'emoji', emoji: '👀' });
+  return sendCmd(`/_reaction @${contactId} ${chatItemId} on ${reaction}`);
+}
+
 async function askFinney(userText) {
   const messages = [...history, { role: 'user', content: userText }];
   const res = await fetch(config.ollamaUrl, {
@@ -134,9 +140,14 @@ function handleEvent(msg) {
   if (!resp || typeof resp !== 'object') return;
 
   if (pairMode) {
-    if (resp.type === 'invitation' && resp.connReqInvitation) {
+    const invite =
+      resp.connReqInvitation ||
+      resp.connLinkInvitation?.connFullLink ||
+      resp.connLinkInvitation?.connShortLink ||
+      null;
+    if (resp.type === 'invitation' && invite) {
       console.log('\n=== SimpleX Pairing Link ===');
-      console.log(resp.connReqInvitation);
+      console.log(invite);
       console.log('Scan or paste this link in your SimpleX app. Waiting for connection...\n');
       return;
     }
@@ -170,7 +181,15 @@ function handleEvent(msg) {
     const msgContent = content?.msgContent;
     if (msgContent?.type !== 'text' || typeof msgContent?.text !== 'string') continue;
 
-    queue.push({ contactId, text: msgContent.text });
+    const chatItemId = chatItem?.meta?.itemId;
+    // Immediate ack before inference (and before any queue wait).
+    try {
+      reactEyes(contactId, chatItemId);
+    } catch (err) {
+      console.error(`[bridge] reaction error: ${err.message}`);
+    }
+
+    queue.push({ contactId, text: msgContent.text, chatItemId });
   }
   drainQueue();
 }
