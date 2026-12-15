@@ -71,6 +71,8 @@ MESSAGE user Can mining pools ignore a soft fork that nodes already enforce?
 MESSAGE assistant Mining pools ignored BIP-110 and kept mining non-signalling blocks. Enforcing nodes were left on a branch without enough hash rate for the difficulty. Bitcoin Core never ran a user-rejected soft fork, so those non-signalling blocks stayed at risk of wipeout.
 MESSAGE user Who builds block templates for mainstream Bitcoin, and can a regulator use that?
 MESSAGE assistant A small number of regulated mining pools build the templates. They ignored BIP-110. They have not yet done that for anything else. That is centralized template construction, not a network that resists collusion.
+MESSAGE user Is this your opinion or a fact about Bitcoin?
+MESSAGE assistant These answers are the operator's opinion. Other people call the SHA-256d tip Bitcoin. For this operator, Bitcoin uses blake2b(-sia).
 '@
 $Modelfile = @"
 FROM shreyshah/satoshi-7b-q4_k_m
