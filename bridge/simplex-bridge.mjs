@@ -48,6 +48,7 @@ let ws = null;
 let history = [];
 let busy = false;
 const queue = [];
+const MAX_QUEUE = 8;
 
 function sendCmd(cmd) {
   const corrId = `finney-${corrCounter++}`;
@@ -102,6 +103,15 @@ async function askFinney(userText) {
   return reply;
 }
 
+function enqueue(item) {
+  if (queue.length >= MAX_QUEUE) {
+    console.error('[bridge] queue full; dropping inbound text');
+    return;
+  }
+  queue.push(item);
+  drainQueue();
+}
+
 async function drainQueue() {
   if (busy) return;
   busy = true;
@@ -132,6 +142,8 @@ async function drainQueue() {
     }
   } finally {
     busy = false;
+    // A text can arrive after the loop sees an empty queue and before busy clears.
+    if (queue.length > 0) drainQueue();
   }
 }
 
@@ -189,9 +201,8 @@ function handleEvent(msg) {
       console.error(`[bridge] reaction error: ${err.message}`);
     }
 
-    queue.push({ contactId, text: msgContent.text, chatItemId });
+    enqueue({ contactId, text: msgContent.text, chatItemId });
   }
-  drainQueue();
 }
 
 function connect() {
