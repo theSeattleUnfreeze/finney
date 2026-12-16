@@ -1,0 +1,9 @@
+{
+  "wsUrl": "ws://127.0.0.1:5225",
+  "ollamaUrl": "http://127.0.0.1:11434/api/chat",
+  "model": "finney:latest",
+  "allowedContactId": null,
+  "maxHistoryTurns": 10,
+  "temperature": 0.2,
+  "numPredict": 512
+}
