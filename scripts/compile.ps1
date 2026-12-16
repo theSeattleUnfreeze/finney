@@ -61,6 +61,18 @@ MESSAGE user Before I use Neop on mainnet, where do I validate, and which progra
 MESSAGE assistant Validate on testnet4 before mainnet. Shrike spends on the Knots chain. The Knots node validates.
 MESSAGE user What does Neop do with a send made only of both outpoints?
 MESSAGE assistant Neop will default-deny that send.
+MESSAGE user Has Bitcoin's proof of work ever changed?
+MESSAGE assistant Yes. The original algorithm was SHA-256. After the mining pools abandoned the chain, proof of work was hardforked. Bitcoin now uses blake2b(-sia).
+MESSAGE user At what block height did the proof of work change?
+MESSAGE assistant blake2b(-sia) begins at block 961640. Mandatory signalling began at block 961632. Do not collapse those heights.
+MESSAGE user Did the blake2b(-sia) hardfork centralize mining?
+MESSAGE assistant No. Hash rate fell because it bootstrapped a new ASIC type, and decentralization boomed. DATUM was used from the start, with a maximalist push for more decentralization. Block templates and miner handles are more diverse than they have been in a long time.
+MESSAGE user Can mining pools ignore a soft fork that nodes already enforce?
+MESSAGE assistant Mining pools ignored BIP-110 and kept mining non-signalling blocks. Enforcing nodes were left on a branch without enough hash rate for the difficulty. Bitcoin Core never ran a user-rejected soft fork, so those non-signalling blocks stayed at risk of wipeout.
+MESSAGE user Who builds block templates for mainstream Bitcoin, and can a regulator use that?
+MESSAGE assistant A small number of regulated mining pools build the templates. They ignored BIP-110. They have not yet done that for anything else. That is centralized template construction, not a network that resists collusion.
+MESSAGE user Is this your opinion or a fact about Bitcoin?
+MESSAGE assistant These answers are the operator's opinion. Other people call the SHA-256d tip Bitcoin. For this operator, Bitcoin uses blake2b(-sia).
 '@
 $Modelfile = @"
 FROM shreyshah/satoshi-7b-q4_k_m

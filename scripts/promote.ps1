@@ -22,5 +22,6 @@ if ($LASTEXITCODE -ne 0) { throw "ollama cp failed: $LASTEXITCODE" }
 if ($LASTEXITCODE -ne 0) { throw "ollama cp latest failed: $LASTEXITCODE" }
 
 Write-Host "installed $Tag and finney:latest"
-Write-Host 'rollback: ollama run finney:<previous>'
+& (Join-Path $PSScriptRoot 'restart.ps1')
+Write-Host "rollback: powershell -ExecutionPolicy Bypass -File scripts\rollback.ps1 -Version <previous>"
 Write-Host "git tag (you run this): git tag counsel-v$Version"
